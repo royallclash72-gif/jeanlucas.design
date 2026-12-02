@@ -1,3 +1,11 @@
-{ 
-  "rewrites": [{ "source": "/(.*)", "destination": "/" }] 
+{
+  "headers": [
+    {
+      "source": "/src4mp05-site/arquivos/:arquivo*",
+      "headers": [
+        { "key": "Content-Type", "value": "application/octet-stream" },
+        { "key": "Content-Disposition", "value": "attachment" }
+      ]
+    }
+  ]
 }
