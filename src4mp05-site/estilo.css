@@ -147,3 +147,18 @@ figcaption{font-size:.94rem;color:var(--muted);margin-top:10px}
 
 .esquema{max-width:640px;margin-inline:auto}
 @media(min-width:701px){.grade-guias{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.uso-beacon{margin-top:24px}
+.uso-beacon p{margin-top:10px;color:var(--muted)}
+.uso-beacon h3{margin-top:20px;line-height:1.3}
+.montagem{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px}
+.montagem .foto{margin:20px 0 12px}
+.montagem .steps{gap:16px}
+.raios{border-collapse:collapse;width:100%;margin:16px 0 6px;font-variant-numeric:tabular-nums;text-align:center}
+.raios caption{text-align:left;font-weight:900;margin-bottom:8px}
+.raios th,.raios td{padding:7px 4px;border-bottom:1px solid var(--edge);line-height:1.35}
+.raios thead{background:var(--surface2)}
+.raios td:last-child{font-weight:900;color:var(--diamond);white-space:nowrap}
+.uso-beacon .textlink{display:inline}
+@media(max-width:920px){.montagem{grid-template-columns:1fr;gap:6px}.montagem .foto{max-width:560px;margin-inline:auto}}
+@media(max-width:480px){.raios{font-size:.85rem}.raios td,.raios th{padding:7px 2px}.raios caption{font-size:.96rem}.raios td:last-child{white-space:normal}}
