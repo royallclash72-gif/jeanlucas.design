@@ -1,4 +1,11 @@
 {
+  "redirects": [
+    {
+      "source": "/src4mp05-site/reparo.html",
+      "destination": "/#guias",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/src4mp05-site/arquivos/:arquivo*",
