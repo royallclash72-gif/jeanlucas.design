@@ -55,6 +55,12 @@ h2{font-size:clamp(1rem,2.3vw,1.35rem);line-height:1.55;letter-spacing:-.04em}
 .cover{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .card-body{padding:18px;display:flex;flex-direction:column;flex:1}
 .v{color:var(--diamond);font-size:.63rem}
+.release{container-type:inline-size;display:flex;align-items:center;flex-wrap:wrap;gap:6px 11px}
+.release-new{display:inline-flex;align-items:center;justify-content:center;min-height:25px;padding:4px 8px 3px;border:2px solid var(--gold-ink);background:var(--gold);color:var(--gold-ink);box-shadow:2px 2px 0 var(--shadow);font:normal .63rem/1.2 "Press Start 2P","Courier New",monospace;text-decoration:none}
+.release-new:hover,.release-new:focus-visible{text-decoration:underline;text-underline-offset:3px}
+#addons .card-body>.v{min-height:25px;display:flex;align-items:center}
+@container (max-width:260px){.release .v>span{display:none}}
+@container (max-width:373px){.release .edition>span{display:none}.release .edition{font-size:.61rem}}
 .card h3{font-weight:900;line-height:1.17;margin:8px 0;font-size:1.5rem;letter-spacing:-.03em}
 .card h3 a{text-decoration:none}
 .card h3 a:hover{text-decoration:underline}
