@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Por que a farm de creepers parou? | SrC4MP05</title><meta name="description" content="Calcule a distância até a plataforma e descubra se o Java Spawn pode reforçar aquele ponto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="imagens/perfil.webp" type="image/webp">
+<link rel="stylesheet" href="estilo.css">
+<script defer src="/_vercel/insights/script.js"></script>
+</head><body><header id="inicio" class="top"><div class="wrap bar">
+<a class="brand" href="../index.html#inicio"><img width="44" height="44" src="imagens/src4mp05-retrato.webp" alt=""><span class="brand-name">SrC4MP05</span></a>
+<nav class="topnav" aria-label="Navegação principal"><a href="../index.html#addons">Addons</a><a href="../index.html#instalar">Como instalar</a><a href="../index.html#guias">Guias</a><a class="" href="https://www.tiktok.com/@Maninszszsz" target="_blank" rel="noopener noreferrer">@Maninszszsz</a></nav>
+</div></header>
+<main class="wrap detail-main leitura"><a class="back textlink" href="../index.html#guias">Voltar aos guias</a>
+<article><span class="edition">Farms</span><h1>Por que a farm de creepers parou?</h1><p class="intro">Calcule a distância até a plataforma e descubra se o Java Spawn pode reforçar aquele ponto.</p><p class="assinatura">Por <a class="textlink" href="sobre.html">SrC4MP05</a> · Atualizado em <time datetime="2027-01-01">1º de janeiro de 2027</time></p>
+<p>Se os creepers chegam à câmara mas a pólvora não aparece no baú, comece pela coleta. Se a câmara está vazia, investigue o nascimento e o transporte. Essa diferença evita reconstruir uma plataforma que já funciona.</p>
+<h2>Primeiro, separe as regras do jogo das do addon</h2>
+<p>O <a href="java-spawn.html">Java Spawn 1.0.1</a> mantém em memória pontos onde observou criaturas elegíveis. No caso de uma farm de creepers, precisa observar um creeper no Overworld. Ele não cria uma plataforma nem converte todos os monstros da região em creepers. O nome se refere à proposta do reforço. As regras naturais da edição Java não são importadas.</p>
+<p>Antes de mudar o modo, confira se o mundo permite o nascimento de criaturas e se a dificuldade está fora do Pacífico. O reforço precisa de uma pessoa viva em Sobrevivência ou Aventura dentro do raio. Se outro jogador fora do modo Espectador estiver a 24 blocos ou menos daquele ponto, a tentativa é descartada.</p>
+<h2>Meça também a altura</h2>
+<p>Imagine uma sala de espera 30 blocos acima e 32 blocos ao lado do ponto de nascimento. A distância em linha reta é de aproximadamente 43,9 blocos. Avance mais um bloco na horizontal e ela passa para 44,6. No raio curto, essa pequena mudança já deixa o ponto de fora. Faça a conta para o centro e para os cantos da sua plataforma.</p>
+<form id="calculadora" class="medida"><h3>Distância até o ponto de nascimento</h3><p>Informe a diferença em blocos entre você e o ponto em cada eixo. Use zero nos eixos em que as posições coincidem.</p><div><label>Leste/oeste (X)<input type="number" name="x" value="32" step="any" required></label><label>Altura (Y)<input type="number" name="y" value="30" step="any" required></label><label>Norte/sul (Z)<input type="number" name="z" value="0" step="any" required></label></div><label>Raio do Java Spawn<select name="raio"><option value="44">Curto · 44 blocos</option><option value="128">Amplo · 128 blocos</option></select></label><output aria-live="polite">32 blocos no eixo X e 30 no Y equivalem a cerca de 43,86 blocos.</output><small>O cálculo considera apenas a distância de uma pessoa ao ponto. As outras condições da plataforma continuam valendo.</small></form><script src="distancia.js" defer></script>
+<h2>O que conferir em uma partida com amigos</h2>
+<p>Peça que todos saiam da sala de nascimento e dos túneis que passam logo abaixo dela. Deixe uma pessoa no ponto de espera. Aproxime uma segunda pessoa da plataforma e depois peça que volte. Compare a chegada de monstros nas duas situações, sem alterar a dificuldade. O bloqueio por proximidade vale para o reforço naquele ponto e não desliga o nascimento natural no mundo.</p>
+<p>O script confere também se o trecho está carregado, se a iluminação no ponto é zero, se o piso continua do mesmo tipo e se há espaço livre. Ao trocar o chão, aguarde novos registros. Aumentar a distância de renderização não resolve um problema de simulação. Veja <a href="distancia-simulacao.html">como distinguir as duas distâncias</a>.</p>
+<h2>Muito creeper e pouca pólvora</h2>
+<p>Jogue um item comum no início da coleta e confira em qual baú ele chega. Depois, em duas sessões de dez minutos, anote quantos creepers chegaram vivos, quantos você derrotou com a mesma arma e quanta pólvora encontrou. Compare a pólvora por morte e o número de mortes por minuto separadamente. Se a primeira medida se mantém e a segunda cai, olhe o fluxo de monstros antes de culpar o saque.</p>
+<p>O pacote não substitui tabelas de saque. Suas tentativas de nascimento e a entrega dos itens ao baú são etapas distintas. Se desligar o reforço para comparar, lembre que a lista de pontos será limpa. Dê ao addon tempo para registrar nascimentos quando voltar ao modo equilibrado.</p>
+<p class="assinatura">Ficou com uma dúvida? <a href="contato.html">Fale com o SrC4MP05</a>.</p></article></main><footer class="footer"><div class="wrap foot-row"><p>Site de fã do SrC4MP05. Não é um site oficial do Minecraft. Sem afiliação com a Mojang ou a Microsoft.</p>
+<nav class="footlinks" aria-label="Mais informações"><a href="../index.html#guias">Guias</a><a href="instalacao.html#duvidas">Dúvidas</a><a href="sobre.html">Sobre e versões</a><a href="contato.html">Contato</a><a href="privacidade.html">Privacidade</a></nav></div></footer>
+<nav class="hotbar" aria-label="Atalhos"><a href="../index.html#inicio">Início</a><a href="../index.html#addons">Addons</a><a href="../index.html#instalar">Instalar</a><a class="" href="https://livepix.gg/manin01" target="_blank" rel="noopener noreferrer">LivePix</a></nav></body></html>

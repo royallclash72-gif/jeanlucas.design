@@ -158,3 +158,14 @@ figcaption{font-size:.94rem;color:var(--muted);margin-top:10px}
 .uso-beacon .textlink{display:inline}
 @media(max-width:920px){.montagem{grid-template-columns:1fr;gap:6px}.montagem .foto{max-width:560px;margin-inline:auto}}
 @media(max-width:480px){.raios{font-size:.85rem}.raios td,.raios th{padding:7px 2px}.raios caption{font-size:.96rem}.raios td:last-child{white-space:normal}}
+
+.editorial,.medida{margin-top:24px;line-height:1.65;overflow-wrap:anywhere}
+.editorial p,.editorial h3,.medida output{margin-top:12px}
+.editorial h3{font-size:1.08rem}
+.assinatura,.leitura .assinatura{margin:16px 0;font-size:.94rem;line-height:1.6}
+.dupla,.medida>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));gap:16px;margin:16px 0}
+.dupla figure{margin:0}.dupla img{width:100%;display:block;image-rendering:pixelated}.dupla figcaption{padding-top:8px}
+.medida{padding:20px;background:var(--surface2);border:2px solid var(--edge)}
+.medida input,.medida select{display:block;width:100%;min-width:0;padding:10px;margin-top:5px;background:#151620;color:white;border:1px solid currentColor;font:inherit}
+.medida label,.medida output{display:block;font-weight:800}
+.medida output{color:var(--diamond)}.medida small{display:block;margin-top:8px}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Distância de simulação e renderização no Bedrock | SrC4MP05</title><meta name="description" content="Entenda por que uma farm visível à distância pode não produzir e o que muda ao aumentar o raio de um addon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="imagens/perfil.webp" type="image/webp">
+<link rel="stylesheet" href="estilo.css">
+<script defer src="/_vercel/insights/script.js"></script>
+</head><body><header id="inicio" class="top"><div class="wrap bar">
+<a class="brand" href="../index.html#inicio"><img width="44" height="44" src="imagens/src4mp05-retrato.webp" alt=""><span class="brand-name">SrC4MP05</span></a>
+<nav class="topnav" aria-label="Navegação principal"><a href="../index.html#addons">Addons</a><a href="../index.html#instalar">Como instalar</a><a href="../index.html#guias">Guias</a><a class="" href="https://www.tiktok.com/@Maninszszsz" target="_blank" rel="noopener noreferrer">@Maninszszsz</a></nav>
+</div></header>
+<main class="wrap detail-main leitura"><a class="back textlink" href="../index.html#guias">Voltar aos guias</a>
+<article><span class="edition">Mecânicas</span><h1>Distância de simulação e renderização no Bedrock</h1><p class="intro">Entenda por que uma farm visível à distância pode não produzir e o que muda ao aumentar o raio de um addon.</p><p class="assinatura">Por <a class="textlink" href="sobre.html">SrC4MP05</a> · Atualizado em <time datetime="2027-01-01">1º de janeiro de 2027</time></p>
+<p>Você enxerga a torre da farm do outro lado da base. Isso só confirma que o jogo desenhou a construção. Para investigar por que o baú está vazio, separe o alcance da câmera, a área que o mundo atualiza e a regra de distância do próprio addon.</p>
+<h2>O que cada distância controla</h2>
+<p>A renderização define até onde o terreno pode aparecer na sua tela. A simulação determina a área ao redor dos jogadores onde o jogo processa atividades como o movimento das entidades. Um chunk mede 16 por 16 blocos na horizontal. Quatro chunks correspondem a 64 blocos de largura em linha reta, mas essa multiplicação sozinha não define uma distância garantida para nascerem monstros.</p>
+<p>Na prática, uma janela com vista para a plantação é boa para conferir se ela está lá. Para saber se está funcionando, observe a produção ou o movimento ao longo do tempo. A <a href="https://learn.microsoft.com/en-us/minecraft/creator/documents/simulationrenderdistanceguide?view=minecraft-bedrock-stable">documentação do Bedrock sobre simulação</a> explica também as áreas que podem continuar recebendo atualizações fora do alcance normal.</p>
+<h2>O que muda acima de quatro chunks?</h2>
+<p>Quando a configuração do mundo permite aumentar a simulação, mais regiões podem ser processadas ao mesmo tempo. Isso pode incluir cavernas, mecanismos e outras áreas com criaturas. Uma área maior não garante maior produção no mesmo ponto. O resultado depende de quais partes da construção ficaram ativas e da competição com outras regiões.</p>
+<p>Em um Realm, mudar uma opção gráfica no seu aparelho não muda a configuração do servidor. Se estiver testando em uma cópia local, registre as configurações dessa cópia. Evite tratar o resultado como uma medição direta do Realm.</p>
+<h2>Um teste com dois pontos de espera</h2>
+<p>Escolha uma posição perto da farm onde ela já funciona. Marque um segundo ponto no mesmo nível, 16 blocos mais longe. Faça duas sessões com a mesma duração, sem outra pessoa junto da máquina. Esvazie a coleta entre elas. Volte à primeira posição e repita para conferir se a diferença se mantém.</p>
+<p>Quando a produção cai só no segundo ponto, procure primeiro a etapa que parou. Uma farm com transporte comprido pode continuar gerando monstros enquanto a saída fica longe. Observe a plataforma, o caminho e o depósito separadamente.</p>
+<h2>Onde entra o Java Spawn</h2>
+<p>Os raios de 44 e 128 blocos do addon limitam a busca por posições já conhecidas. O script ainda exige que a região esteja carregada. Use a <a href="farm-creepers.html#calculadora">calculadora da farm</a> para avaliar uma posição sem mudar o mundo e confira o <a href="desempenho-realms.html">roteiro de desempenho em grupo</a> antes de ampliar a busca.</p>
+<p class="assinatura">Ficou com uma dúvida? <a href="contato.html">Fale com o SrC4MP05</a>.</p></article></main><footer class="footer"><div class="wrap foot-row"><p>Site de fã do SrC4MP05. Não é um site oficial do Minecraft. Sem afiliação com a Mojang ou a Microsoft.</p>
+<nav class="footlinks" aria-label="Mais informações"><a href="../index.html#guias">Guias</a><a href="instalacao.html#duvidas">Dúvidas</a><a href="sobre.html">Sobre e versões</a><a href="contato.html">Contato</a><a href="privacidade.html">Privacidade</a></nav></div></footer>
+<nav class="hotbar" aria-label="Atalhos"><a href="../index.html#inicio">Início</a><a href="../index.html#addons">Addons</a><a href="../index.html#instalar">Instalar</a><a class="" href="https://livepix.gg/manin01" target="_blank" rel="noopener noreferrer">LivePix</a></nav></body></html>
