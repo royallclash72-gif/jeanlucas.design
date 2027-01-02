@@ -23,15 +23,13 @@ async function handler(request){
  const origin=request.headers.get('origin');
  if(origin&&origin!==new URL(request.url).origin)return response({error:'Origem inválida'},403);
  let input;try{const raw=await request.text();if(raw.length>2048)return response({error:'Requisição muito grande'},413);input=JSON.parse(raw);}catch{return response({error:'Requisição inválida'},400);}
- const url=process.env.SUPABASE_URL?.replace(/\/$/,'');
- const publishable=process.env.SUPABASE_PUBLISHABLE_KEY;
- const secret=process.env.SUPABASE_SECRET_KEY;
- if(!url||!publishable||!secret)return response({error:'Analytics ainda não configurado'},503);
+ const url='https://sygbhgyxesqorrqkbwog.supabase.co';
+ const publishable='sb_publishable_TRQL1Jzdx6uXfM4mAMFyuA_t-hXGEyE';
  try{
    if(input.action==='event'){
      const event=eventRecord(input,request.headers);
      if(!event)return response({error:'Evento inválido'},400);
-     const r=await fetch(url+'/rest/v1/site_analytics_events',{method:'POST',headers:{apikey:secret,...(secret.startsWith('eyJ')?{Authorization:'Bearer '+secret}:{}),'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(event)});
+     const r=await fetch(url+'/functions/v1/catalog-event',{method:'POST',headers:{apikey:publishable,'Content-Type':'application/json'},body:JSON.stringify(event)});
      return (r.ok||r.status===409)?response({ok:true}):response({error:'Não foi possível registrar evento'},502);
    }
    if(input.action==='login'){

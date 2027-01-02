@@ -7,7 +7,7 @@ Painel privado em /admin. O catálogo permanece estático; os eventos são envia
    insert into public.site_analytics_admins (user_id) values ('UUID-DO-USUÁRIO');
    ```
    Desative inscrições públicas se não houver outro app usando o projeto.
-3. Configure as três variáveis no projeto Vercel (Production e, se desejado, Preview): SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_SECRET_KEY. A chave secreta nunca deve ser colocada nos arquivos ou exposta no navegador. Essa API usa a chave secreta somente para inserções.
+3. O projeto já está configurado. O endpoint de coleta usa a função catalog-event no Supabase. A chave pública identifica o projeto e a chave secreta fica no ambiente da função. Não adicione chaves secretas ao repositório.
 4. Faça o deploy e abra /admin. Entre com a conta autorizada. Confirme acesso não autorizado retorna 401/403. Abra o catálogo, clique num addon e num download, atualize o painel e confira os totais.
 ## Métricas
 - Visualizações: carregamentos de páginas do catálogo, excluindo admin e bots identificados.
