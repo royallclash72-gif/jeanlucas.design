@@ -37,7 +37,22 @@
     fetch('/api/analytics',{method:'POST',headers:{'Content-Type':'application/json'},body:data,keepalive:true}).catch(()=>{});
   }
   record('pageview');
-  const addons=new Set(["armored-elytra","better-animations","better-health","chest-organizer","com-visuais-vibrantes","custom-elytras","death-counter","dynamic-lights","efficiency-vi","glowing-diamonds","glowing-diamonds-vibrant","gravestone","java-spawn","limpaluz","players-online","sem-visuais-vibrantes","super-beacon"]);
+  function pulse(){
+    if(document.visibilityState!=='visible'||storage.getItem(optOutKey)==='1')return;
+    fetch('/api/analytics',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({action:'presence',visitor_id:visitor,path:location.pathname})}).catch(()=>{});
+  }
+  pulse();setInterval(pulse,120000);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pulse();});
+  const addons=new Set();
+  function discover(root){
+    for(const link of root.querySelectorAll('article.card[data-tipo] h3 a[href]')){
+      const url=new URL(link.getAttribute('href'),location.origin+'/');
+      const match=/^\/src4mp05-site\/([a-z0-9-]+)\.html$/.exec(url.pathname);
+      if(match)addons.add(match[1]);
+    }
+  }
+  discover(document);
+  if(!addons.size)fetch('/').then(r=>r.text()).then(html=>discover(new DOMParser().parseFromString(html,'text/html'))).catch(()=>{});
   function track(event){
     if(event.type==='auxclick'&&event.button!==1)return;
     const a=event.target.closest?.('a[href]');if(!a)return;
@@ -46,7 +61,7 @@
     const file=url.pathname.split('/').pop();
     if(url.pathname.startsWith('/src4mp05-site/arquivos/')&&/^[a-z0-9-]+-\d+\.\d+\.\d+\.mc(?:addon|pack)$/.test(file)){record('download_click',{file});return;}
     const slug=file.replace(/\.html$/,'');
-    if(url.pathname.startsWith('/src4mp05-site/')&&(addons.has(slug)||a.closest('article.card'))&&/^[a-z0-9-]+$/.test(slug)&&url.pathname!==location.pathname)record('addon_click',{addon:slug});
+    if(url.pathname.startsWith('/src4mp05-site/')&&(addons.has(slug)||a.closest('article.card[data-tipo]'))&&/^[a-z0-9-]+$/.test(slug)&&url.pathname!==location.pathname)record('addon_click',{addon:slug});
   }
   document.addEventListener('click',track,{capture:true,passive:true});
   document.addEventListener('auxclick',track,{capture:true,passive:true});

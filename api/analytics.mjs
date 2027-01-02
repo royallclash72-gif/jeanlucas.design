@@ -26,6 +26,12 @@ async function handler(request){
  const url='https://sygbhgyxesqorrqkbwog.supabase.co';
  const publishable='sb_publishable_TRQL1Jzdx6uXfM4mAMFyuA_t-hXGEyE';
  try{
+   if(input.action==='presence'){
+     if(!uuid.test(input.visitor_id)||typeof input.path!=='string'||!paths.test(input.path)||input.path.includes('..'))return response({error:'Presença inválida'},400);
+     if(/bot|crawler|spider|headless|preview/i.test(request.headers.get('user-agent')||''))return response({ok:true});
+     const r=await fetch(url+'/functions/v1/catalog-event',{method:'POST',headers:{apikey:publishable,'Content-Type':'application/json'},body:JSON.stringify({action:'presence',visitor_id:input.visitor_id,path:input.path})});
+     return r.ok?response({ok:true}):response({error:'Presença indisponível'},502);
+   }
    if(input.action==='event'){
      const event=eventRecord(input,request.headers);
      if(!event)return response({error:'Evento inválido'},400);
@@ -45,7 +51,7 @@ async function handler(request){
      const token=request.headers.get('Authorization');
      if(!token||!/^Bearer [A-Za-z0-9._-]+$/.test(token))return response({error:'Sessão necessária'},401);
      const days=Number(input.days);if(![1,7,30,90,365].includes(days))return response({error:'Período inválido'},400);
-     const r=await fetch(url+'/rest/v1/rpc/site_analytics_summary',{method:'POST',headers:{apikey:publishable,Authorization:token,'Content-Type':'application/json'},body:JSON.stringify({p_days:days})});
+     const r=await fetch(url+'/rest/v1/rpc/site_analytics_insights',{method:'POST',headers:{apikey:publishable,Authorization:token,'Content-Type':'application/json'},body:JSON.stringify({p_days:days})});
      if(!r.ok)return response({error:r.status===401?'Sessão expirada':r.status===403?'Acesso negado':'Não foi possível carregar as estatísticas'},r.status===401||r.status===403?r.status:502);
      return response(await r.json());
    }
@@ -53,3 +59,4 @@ async function handler(request){
  }catch{return response({error:'Serviço temporariamente indisponível'},503);}
 }
 export default { fetch: handler };
+
