@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Analytics | SrC4MP05</title>
+<link rel="icon" href="/src4mp05-site/imagens/perfil.webp"><link rel="stylesheet" href="/admin/admin.css"><script defer src="/admin/admin.js"></script></head>
+<body>
+<header><div class="shell top"><a class="brand" href="/"><img src="/src4mp05-site/imagens/src4mp05-retrato.webp" alt="" width="44" height="44"><span>SrC4MP05 <small>Analytics</small></span></a><button id="logout" hidden>Sair</button></div></header>
+<main class="shell">
+<section id="login" class="login panel"><h1>Área administrativa</h1><p>Acesse com sua conta autorizada.</p>
+<form id="loginForm"><label for="email">E-mail</label><input id="email" type="email" required autocomplete="username"><label for="password">Senha</label><input id="password" type="password" required autocomplete="current-password"><button class="primary" type="submit">Entrar</button><p id="loginStatus" role="status"></p></form></section>
+<section id="dashboard" hidden>
+<div class="heading"><div><h1>Visão geral</h1><p>Acompanhe a atividade do catálogo.</p></div><div class="filters"><label for="period">Período</label><select id="period"><option value="1">Hoje</option><option value="7" selected>Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option><option value="365">Último ano</option></select><button id="reload">Atualizar</button></div></div>
+<p id="status" role="status">Carregando...</p>
+<div id="data" hidden>
+<div class="metrics"><article class="panel"><span>Visualizações</span><strong id="visits">—</strong></article><article class="panel"><span>Visitantes estimados</span><strong id="visitors">—</strong></article><article class="panel"><span>Cliques nos addons</span><strong id="clicks">—</strong></article><article class="panel"><span>Cliques em download</span><strong id="downloads">—</strong></article></div>
+<section class="panel"><div class="section-heading"><h2>Desempenho diário</h2><div class="legend"><span>Visualizações</span><span>Cliques nos addons</span><span>Downloads</span></div></div><div class="chart-wrap"><canvas id="chart" aria-label="Gráfico de desempenho diário" role="img"></canvas></div><details><summary>Ver dados do gráfico</summary><div class="scroll"><table><thead><tr><th>Data</th><th>Visualizações</th><th>Cliques</th><th>Downloads</th></tr></thead><tbody id="daily"></tbody></table></div></details></section>
+<div class="columns"><section class="panel"><h2>Ranking de addons</h2><div class="scroll"><table><thead><tr><th>Addon</th><th>Cliques</th><th>Downloads</th></tr></thead><tbody id="addons"></tbody></table></div></section><section class="panel"><h2>Downloads por versão</h2><div class="scroll"><table><thead><tr><th>Addon / arquivo</th><th>Versão</th><th>Cliques</th></tr></thead><tbody id="versions"></tbody></table></div></section></div>
+<div class="columns three"><section class="panel"><h2>Países</h2><div id="countries"></div></section><section class="panel"><h2>Dispositivos</h2><div id="devices"></div></section><section class="panel"><h2>Origem do tráfego</h2><div id="sources"></div></section></div>
+<p class="note">Horário de Cuiabá. Visitantes são navegadores estimados; downloads são cliques nos arquivos, não transferências concluídas. Os dados começam a ser registrados após a ativação.</p>
+</div></section></main></body></html>
